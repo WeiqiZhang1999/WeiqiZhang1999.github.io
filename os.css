@@ -23,3 +23,7 @@ nav small{display:block;font:16px sys}
 @media(min-width:901px) and (max-width:1160px){nav small{display:none}}
 @media(max-width:900px){nav{width:100%;max-width:none;gap:0;justify-content:space-evenly}nav button{font-size:clamp(13px,4vw,18px)}nav small{display:none}#w3:not(.full),#w4:not(.full){max-height:calc(100dvh - 150px)}#tasks{min-width:0;overflow:auto;gap:2px}#tasks button{padding:4px}footer time,#start{white-space:nowrap}.title{font-size:17px}}
 @media(min-width:901px) and (max-width:1170px){#tasks button{font-size:18px;padding:4px}}
+
+#mapa .links{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}
+#mapa .repo{display:inline-flex;align-items:center;gap:4px}
+
