@@ -27,3 +27,13 @@ nav small{display:block;font:16px sys}
 #mapa .links{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}
 #mapa .repo{display:inline-flex;align-items:center;gap:4px}
 
+
+article .links,#mapa .links{display:flex;flex-wrap:wrap;gap:3px 11px;margin:6px 0}
+article .links a{display:inline-flex;align-items:center;gap:4px;min-height:25px;white-space:nowrap;color:#373b76}
+.links .repo svg{color:#191b32}.res-Poster svg{color:#087669}.res-PDF svg{color:#b62b36}.res-YouTube svg{color:#e11e2a}
+h3 .venue{font:17px/1.15 sys;display:table;margin:7px 0 0;padding:2px 7px;vertical-align:baseline}
+.venue.conference{background:#454694;color:white;padding:0 0 0 7px;border:1px solid #323269;box-shadow:2px 2px #babbe2}
+.conference span{background:#ffd477;color:#422709;display:inline-block;padding:2px 7px;margin-left:4px}
+.venue.preprint{border:1px dashed #ad3740;background:#fff1ed;color:#992830}
+.venue.journal{color:#12584e;background:#dcf4ea;border-left:4px double #12584e;font:bold 14px Georgia,serif}
+.venue.report{background:#e8ecf1;color:#33475d;border-left:3px solid #526780}
