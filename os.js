@@ -7,10 +7,10 @@ for(let i=0;i<4;i++)for(let x=0;x<480;x++){c.fillStyle=['#9985d7','#7062aa','#43
 draw()
 function tick(){document.querySelector('time').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'})+' JST'}tick();setInterval(tick,10000)
 function focusWin(w){w.hidden=false;w.style.zIndex=++topZ}
-function openApp(i){menu.hidden=true;if(i==3){night=!night;draw();return}focusWin(wins[i]);tasks.children[i].hidden=false}
+function openApp(i){menu.hidden=true;if(i==5){night=!night;draw();return}focusWin(wins[i]);tasks.children[i].hidden=false}
 start.onclick=()=>menu.hidden=!menu.hidden
 document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openApp(+b.dataset.id))
-wins.forEach((w,i)=>{let t=w.firstElementChild,b=document.createElement('button');b.textContent=document.querySelectorAll('nav button')[i].textContent;tasks.append(b);b.hidden=w.hidden;b.onclick=()=>w.style.zIndex==topZ&&!w.hidden?w.hidden=true:focusWin(w)
+wins.forEach((w,i)=>{let t=w.firstElementChild,b=document.createElement('button');b.textContent=document.querySelectorAll('nav button')[i].textContent;b.setAttribute("aria-label",b.textContent);tasks.append(b);b.hidden=w.hidden;b.onclick=()=>w.style.zIndex==topZ&&!w.hidden?w.hidden=true:focusWin(w)
 w.onpointerdown=()=>{menu.hidden=true;focusWin(w)}
 let [min,max,close]=t.children;min.onclick=()=>w.hidden=true;max.onclick=()=>w.classList.toggle('full');close.onclick=()=>b.hidden=w.hidden=true
 t.onpointerdown=e=>{if(e.target!==t||innerWidth<=900||w.classList.contains('full'))return;let dx=e.clientX-w.offsetLeft,dy=e.clientY-w.offsetTop;t.setPointerCapture(e.pointerId);t.onpointermove=e=>{w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth-5,e.clientX-dx))+'px';w.style.top=Math.max(0,Math.min(innerHeight-w.offsetHeight-55,e.clientY-dy))+'px'};t.onlostpointercapture=()=>t.onpointermove=null}
@@ -25,7 +25,11 @@ document.querySelector('#filters button').click()
 const item=document.getElementById(key)
 if(item)item.scrollIntoView({block:'nearest'})
 }else if(key==='contact')openApp(2)
+else if(key==='news')openApp(3)
+else if(['background','education','experience'].includes(key))openApp(4)
 else if(key)openApp(0)
 }
 addEventListener('hashchange',showLinkedWindow)
 addEventListener('load',showLinkedWindow)
+
+document.querySelectorAll('#w3 a[href^="#"]').forEach(a=>a.onclick=()=>{if(location.hash===a.hash)showLinkedWindow()})
