@@ -37,3 +37,9 @@ h3 .venue{font:17px/1.15 sys;display:table;margin:7px 0 0;padding:2px 7px;vertic
 .venue.preprint{border:1px dashed #ad3740;background:#fff1ed;color:#992830}
 .venue.journal{color:#12584e;background:#dcf4ea;border-left:4px double #12584e;font:bold 14px Georgia,serif}
 .venue.report{background:#e8ecf1;color:#33475d;border-left:3px solid #526780}
+
+.back{margin-left:auto;color:#1a2041;text-decoration:none;white-space:nowrap;background:#fff4c8;border:1px solid;padding:4px 10px;box-shadow:inset 2px 2px white,inset -2px -2px #bbac89}
+.back:hover{background:#ffcf6e}footer time{margin-left:0}
+#tasks{min-width:0;overflow-x:auto;scrollbar-width:thin}#tasks button{white-space:nowrap}
+@media(max-width:1050px){footer button{font-size:17px;padding:5px}.back{font-size:17px;padding:5px}}
+@media(max-width:510px){footer time{display:none}}
